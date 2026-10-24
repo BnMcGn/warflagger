@@ -153,6 +153,14 @@
       :from (tabl 'reference)
       :where (sql-like (colm 'reference 'reference) (strcat "%" search "%"))))))
 
+(def-query comment-search (search)
+  (mapcar
+   #'car
+   (query-marker
+    (select (colm 'comment 'id)
+      :from (tabl 'comment)
+      :where (sql-like (colm 'comment 'comment) (strcat "%" search "%"))))))
+
 
 (defun server-tmp-path (appendage)
   (concatenate 'string "/home/cluestick/tmp/" appendage))
@@ -298,3 +306,33 @@
             (and (search iid (ipfs:files-read treefile)) t)
             (and (search iid (tryit (dexador:get treelink :insecure t))) t)
             (and (search iid (tryit (dexador:get localink :insecure t))) t))))
+
+(defun %eligible-comment (opid)
+  (let ((comment (gadgets:assoc-cdr :comment (warflagger:opinion-by-id opid))))
+    (when comment
+      (unless (gadgets:sequence-starts-with comment "#(suggest-target-")
+        comment))))
+
+(defun author-comments (identity)
+  (let* ((author (if (integerp identity) identity (warflagger:find-author-id identity)))
+         (opids (sort (warflagger:author-opinions author) #'<)))
+    (remove nil (mapcar #'%eligible-comment opids))))
+
+(defun emit-comments (comments)
+  (with-open-file (s *shove* :direction :output :if-exists :supersede
+                     :if-does-not-exist :create)
+    (dolist (c comments)
+      (princ c s)
+      (terpri s) (terpri s) (terpri s))))
+
+(defparameter *shove* (gadgets:homedir-relative-pathname "tmp/shovd"))
+
+(defun shove> (itm)
+  (with-open-file (s *shove* :direction :output :if-exists :supersede
+                             :if-does-not-exist :create)
+    (princ itm s)))
+
+(defun shove>> (itm)
+  (with-open-file (s *shove* :direction :output :if-exists :append
+                     :if-does-not-exist :create)
+    (princ itm s)))
