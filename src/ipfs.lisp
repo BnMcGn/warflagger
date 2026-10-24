@@ -376,6 +376,12 @@
 (define-condition data-not-found (error)
   ((text :initarg :text :reader text)))
 
+(defun ipfs-opinion (iid)
+  (let ((data (ipfs:files-read (ipfs-opinion-path iid "opinion.data"))))
+    (if (not-empty data)
+        (warflagger:deserialize-opinion data)
+        (error 'data-not-found :text "Opinion not found"))))
+
 (defun ipfs-warstats (item)
   (if (warflagger:iid-p item)
       (ipfs-warstats-for-opinion item)

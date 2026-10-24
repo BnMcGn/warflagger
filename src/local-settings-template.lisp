@@ -36,6 +36,7 @@
 
 (defparameter *base-url* "")
 (defparameter *cache-path* "")
+(defparameter *fulltext-cache-path* (concatenate 'string *cache-path* "fulltext/"))
 (defvar *static-path*)
 (defparameter *text-extractor-script*
   (asdf:system-relative-pathname 'warflagger "src/text-extract/textract.py"))

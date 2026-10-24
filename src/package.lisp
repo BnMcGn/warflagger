@@ -75,7 +75,6 @@
    #:get-target-text
    #:get-headline-for-url
    #:make-author-url
-   #:deserialize-opinion-from-stream
    #:get-iid-from-url
    #:*opinion-store*
    #:iid
@@ -152,7 +151,8 @@
    #:latest-refd-to
    #:latest-mention
    #:write-comment
-   #:quick-desc))
+   #:quick-desc
+   #:deserialize-opinion))
 
 (defpackage #:wf/ipfs
   (:use #:cl #:gadgets #:alexandria #:access)
@@ -195,4 +195,5 @@
    #:ipfs-write-all-rooturl-data
    #:ipfs-text-info-for-rooturl
    #:data-not-found
-   #:ipfs-warstats-score))
+   #:ipfs-warstats-score
+   #:ipfs-opinion))

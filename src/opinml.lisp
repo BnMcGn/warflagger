@@ -108,6 +108,12 @@
        (declare (ignore e))
        nil))))
 
+
+(defparameter
+    *known-directives*
+  '(vote-value target-text target-title no-cascade suggest-target-text
+    suggest-target-title))
+
 ;;;;;;;;;;;;;;;;;;;;
 ;; Save and load
 ;;;;;;;;;;;;;;;;;;;;
@@ -230,7 +236,8 @@
   (append
    '(:target :rooturl :flag :comment :author :votevalue :reference :excerpt :excerpt-offset
      :created)
-   '(hashtag)
+   *known-directives*
+   '(:hashtag :url :tree-address :iid :authorname :clean-comment :directives)
    (gadgets:ordered-unique (alexandria:flatten (warflagger-core:known-flags)))))
 
 (defun safe-symbol-p (namestr package)
@@ -241,9 +248,10 @@
     ((eq package :current)
      (string-equal namestr nil))))
 
-(defun deserialize-opinion-from-stream (stream)
+(defun deserialize-opinion (data)
   ;;FIXME: Add over all length limit
-  (let ((opinion (proto:limited-reader stream #'safe-symbol-p)))
+  (let* ((data (if (stringp data) (make-string-input-stream data) data))
+         (opinion (proto:limited-reader data #'safe-symbol-p)))
     (mapc (lambda (key) (check-url (getf opinion key))) '(:target :rooturl :author))
     (when (getf opinion :reference)
       (check-url-or-iid (getf opinion :reference)))
@@ -406,8 +414,6 @@
       ;;Fails should only be because of incorrect parameters.
       (tryit (apply (symbol-function sym) (cdr data))))))
 
-(defparameter *known-directives* '(vote-value target-text target-title no-cascade suggest-target-text
-                                   suggest-target-title))
 
 ;;Note: these functions don't do anything to interpret the directives. They are just here as a parsing
 ;; aid.
@@ -501,5 +507,4 @@ Future problem: user ids
 - Appearance and images, social media, websites, visible email, can be added with posts.
 - Multi user is for the host to arrange
 
-|#
 
