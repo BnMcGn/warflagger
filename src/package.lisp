@@ -152,7 +152,9 @@
    #:latest-mention
    #:write-comment
    #:quick-desc
-   #:deserialize-opinion))
+   #:deserialize-opinion
+   #:simple-search
+   #:doc->thing))
 
 (defpackage #:wf/ipfs
   (:use #:cl #:gadgets #:alexandria #:access)

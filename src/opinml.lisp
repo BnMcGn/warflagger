@@ -237,7 +237,8 @@
    '(:target :rooturl :flag :comment :author :votevalue :reference :excerpt :excerpt-offset
      :created)
    *known-directives*
-   '(:hashtag :url :tree-address :iid :authorname :clean-comment :directives)
+   '(:hashtag :url :tree-address :iid :authorname :clean-comment :directives :text-position
+     :leading :trailing :refd-opinion :reference-domain :statements)
    (gadgets:ordered-unique (alexandria:flatten (warflagger-core:known-flags)))))
 
 (defun safe-symbol-p (namestr package)
@@ -249,6 +250,7 @@
      (string-equal namestr nil))))
 
 (defun deserialize-opinion (data)
+  (assert data)
   ;;FIXME: Add over all length limit
   (let* ((data (if (stringp data) (make-string-input-stream data) data))
          (opinion (proto:limited-reader data #'safe-symbol-p)))
@@ -461,6 +463,7 @@
          (string-equal namestr t)))))
 
 (defun deserialize-warstat (data)
+  (assert data)
   (let* ((data (if (stringp data) (make-string-input-stream data) data))
          (warstat (hu:plist->hash (proto:limited-reader data #'safe-warstat-symbol-p))))
     (unless (member (gethash :direction warstat) '(:neutral :pro :con))
@@ -507,4 +510,4 @@ Future problem: user ids
 - Appearance and images, social media, websites, visible email, can be added with posts.
 - Multi user is for the host to arrange
 
-
+|#

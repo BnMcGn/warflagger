@@ -33,7 +33,8 @@
                #:drakma
                #:crawly
                #:readability/plump
-               #:log4cl)
+               #:log4cl
+	       #:montezuma)
   :serial t
   :components ((:module
                 :src
@@ -56,6 +57,7 @@
                              (:file "summarizer")
                              (:file "grouped")
                              (:file "admin")
-                             (:file "slicer"))))
+                             (:file "slicer")
+			     (:file "fulltext"))))
   :in-order-to ((test-op (test-op "test-warflagger"))))
 

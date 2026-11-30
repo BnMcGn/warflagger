@@ -349,6 +349,7 @@
 (defun general-reader-predicate (symbol symtype)
   (or
    (string-equal nil symbol)
+   (string-equal t symbol)
    (eq :keyword symtype)))
 
 ;;FIXME: needs better checking

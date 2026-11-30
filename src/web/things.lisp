@@ -281,6 +281,27 @@
            (format nil "/author-questions/~a" id)
            (or index 0)))))
 
+(defun %simple-search (query &key getcount)
+  (let ((res (warflagger:simple-search query :offset *thing-index* :limit *thing-limit*)))
+    (if getcount
+        (montezuma:size res)
+        (mapcar #'doc->thing (montezuma::score-docs res)))))
+
+(setf (ningle:route *app* "/search/")
+      ;;FIXME: Title should display query
+      (cljs-page ((title-part "WF: Search Results"))
+        (bind-validated-input
+            (&key
+             (q :string)
+             (index :integer)
+             (showall :boolean))
+          (display-thing-block-with-pagers
+           #'%simple-search
+           (list q)
+           (mount-cljs-thing-func :showall showall)
+           (format nil "/search/?q=~a" (quri:url-encode q))
+           (or index 0)))))
+
 (setf (ningle:route *app* "/thing-source/*")
       (input-function-wrapper
        (lambda ()

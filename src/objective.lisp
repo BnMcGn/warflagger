@@ -23,7 +23,7 @@
             (opinion
               (with-open-file (s fn)
                 (restart-case
-                    (warflagger:deserialize-opinion-from-stream s)
+                    (warflagger:deserialize-opinion s)
                   (skip-opinion () nil)))))
         (when opinion
           (push (cons :iid iid) opinion)
@@ -35,6 +35,10 @@
 (defun skip-opinion (c)
   (declare (ignore c))
   (when-let ((restart (find-restart 'skip-opinion))) (invoke-restart restart)))
+
+(defun skip-rooturl (c)
+  (declare (ignore c))
+  (when-let ((restart (find-restart 'skip-rooturl))) (invoke-restart restart)))
 
 (defun prep-opinions-for-extension (opinions)
   "Equivalent of load-opinion-files where opinions are already in memory."
