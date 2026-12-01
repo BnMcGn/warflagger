@@ -90,8 +90,11 @@
   ;;Do we need :key in the thing?
   (let* ((docid (montezuma:doc item))
          (doc (montezuma:get-document *fulltext* docid))
-         (id (montezuma:document-field doc "id")))
+         (id (montezuma:field-data (montezuma:document-field doc "id"))))
     (hu:hash
      (:id id)
+     (:key (if (iid-p id)
+               (take-one (get-col-by-col (colm 'id) (colm 'opinion 'iid) id))
+               (get-rooturl-id id)))
      (:type (if (iid-p id) :opinion :rooturl)))))
 
