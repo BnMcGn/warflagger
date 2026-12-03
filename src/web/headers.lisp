@@ -122,6 +122,7 @@
       (defparameter *userfig-data*
         (ps:lisp (list* 'ps:create (get-all-user-visible-data))))))
   :@account-info #'tw-account-bar
+  :@site-search #'simple-search-entry
   :@head #'favicon-links
   :@site-index
   (lambda ()

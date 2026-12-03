@@ -295,6 +295,8 @@
              (q :string)
              (index :integer)
              (showall :boolean))
+          (let ((*existing-simple-search* q))
+            (simple-search-entry))
           (display-thing-block-with-pagers
            #'%simple-search
            (list q)

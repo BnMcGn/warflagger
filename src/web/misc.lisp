@@ -10,6 +10,20 @@
 
 (defparameter *input-tw-classes* "block flex-none py-1 px-3 m-0 min-w-0 h-8 min-h-0 text-sm bg-white bg-none rounded border border-solid cursor-text border-stone-300 text-neutral-600 focus:border-blue-400 leading-snug shadow-sm transition-[border-color_0.15s_ease-in-out_0s] transition-[box-shadow-0.15s-ease-in-out_0s] pr-3.5")
 
+(defvar *existing-simple-search* "")
+
+(defun simple-search-entry ()
+  "/search/?q="
+  (html-out
+   (:form
+    :action "/search/" :method "get" :role "search"
+    (:label :for "search-query" "Search")
+    (:input :id "search_query" :type "search" :name "q" :placeholder "Search…"
+            :value (lisp *existing-simple-search*))
+    (:button
+     :type "submit" :aria-label "Search"
+     (:i :class "zmdi zmdi-search" :aria-hidden "true")))))
+
 (defun %sign-up-form (screen-name email screen-name-error email-error)
   (html-out
    (:div
